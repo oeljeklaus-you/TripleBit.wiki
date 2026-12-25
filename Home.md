@@ -1,44 +1,45 @@
-TripleBit is a single-node RDF database with a C++20 engine, CLI and optional local SPARQL HTTP service. Managed datasets support a default graph, named graphs and atomic updates across graphs.
+# TripleBit documentation
 
-[TripleBit v0.3.0 downloads](https://github.com/oeljeklaus-you/TripleBit/releases/tag/v0.3.0) · [Versioned user guide](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/wiki.md) · [中文快速开始](#中文快速开始)
+**Compact, durable RDF graph database for local knowledge graphs**
 
-## Install and query
+TripleBit connects structured facts through RDF and SPARQL, with versioned
+evidence, graph exploration, and verified recovery. Built in C++20 to run
+on one machine.
 
-1. On Ubuntu 24.04 x86-64, get the CLI archive and SHA256SUMS from the release. Follow the [installation guide](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/operations.md#install-and-start) for runtime dependencies, extraction and the optional Python wheel.
-2. On macOS, build the v0.3.0 source using the [build instructions](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/CONTRIBUTING.md#build-and-test). Use `build/triplebit` in the example below.
-3. From the extracted release directory, create a new dataset and run a query.
+[Download v0.13.0](https://github.com/oeljeklaus-you/TripleBit/releases/tag/v0.13.0) · [Getting started](Getting-Started) · [中文文档](Chinese-Guide)
 
-```sh
-bin/triplebit dataset-create demo-db
-printf '%s\n' 'INSERT DATA { GRAPH <urn:places> { <urn:beijing> <urn:name> "北京"@zh } }' |
-  bin/triplebit dataset-update demo-db -
-printf '%s\n' 'SELECT ?name WHERE { GRAPH <urn:places> { <urn:beijing> <urn:name> ?name } }' |
-  bin/triplebit dataset-query demo-db -
-```
+## Choose your path
 
-The query returns `"北京"@zh`.
+| Build | Integrate | Operate |
+| --- | --- | --- |
+| [Install & run your first query](Getting-Started) | [HTTP and SDKs](Integrations) | [Maintenance and recovery](Operations) |
+| [Learn the architecture](Architecture) | [Explore paths and evidence](Integrations#graph-exploration-and-evidence) | [Deployment boundaries](Operations#deployment-boundaries) |
+| [Explore the five-minute demo](https://github.com/oeljeklaus-you/TripleBit/tree/main/examples/supply-chain) | [CLI and SPARQL reference](https://github.com/oeljeklaus-you/TripleBit/blob/main/docs/command-surface.md) | [Performance methodology](Performance) |
 
-## Connect an SDK
+## Product capabilities
 
-- **Java 17+** uses `org.triplebit:triplebit-client:0.3.0`. Download the JAR and POM from the release, verify their checksums and [install them with Maven](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/sdk/java/README.md). The client supports typed SELECT bindings, ASK, graph results, SPARQL Update and EXPLAIN.
-- **Python 3.10+** uses the release wheel and `triplebit_http.Client`. The [HTTP guide](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/http.md) covers service startup, request formats and error handling.
-
-The service defaults to `127.0.0.1:7878` and read-only access. Use `--dataset` with a managed dataset. Enable `--allow-update` for trusted local writers.
-
-## Operations and reference
-
-| Task | Documentation |
+| Capability | Scope |
 | --- | --- |
-| Verify, back up, restore or upgrade a dataset | [Operations](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/operations.md) |
-| Look up CLI commands and SPARQL syntax | [CLI commands](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/command-surface.md) · [SPARQL](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/query-language.md) |
-| Explore a graph or query for evidence | [Graph exploration](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/graph-exploration.md) · [Retrieval](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/retrieval.md) |
-| Check tested scope and upcoming work | [v0.3 acceptance](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/v0.3-acceptance.md) · [Roadmap](https://github.com/oeljeklaus-you/TripleBit/blob/main/docs/roadmap.md) |
+| RDF database | Default/named graphs, SPARQL Query/Update coverage, compressed storage, indexed and eligible bounded disk queries |
+| Reliable updates | Managed atomic transactions, WAL, snapshots, integrity verification, backup and restore |
+| Exploration | Bounded neighbors, unweighted shortest paths, optional resident traversal preview |
+| Knowledge quality and evidence | Scoped SHACL; persistent text/vector/hybrid retrieval with original RDF, source and version |
+| Integration | C++20, CLI, trusted-loopback HTTP, Python and Java SDKs, Node.js/TypeScript source preview |
 
-## 中文快速开始
+**Start with a real workflow:** the supplied synthetic traceability example
+follows a delayed container to two customer orders and 140 loaded pieces.
+The published CLI supports a query-only walkthrough; the current source
+example adds guarded changes and recovery.
 
-1. Ubuntu 24.04 x86-64 下载并校验 CLI 压缩包。macOS 从 v0.3.0 源码构建。[发布下载](https://github.com/oeljeklaus-you/TripleBit/releases/tag/v0.3.0)
-2. 用 `dataset-create` 建库，`dataset-update` 写入命名图，`dataset-query` 查询。可以直接运行上面的示例。[中文命令手册](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/command-surface.zh-CN.md)
-3. 用 SDK 时启动本地 HTTP 服务。Java SDK 需要 JDK 17，并通过 Maven 安装发布页的 JAR 和 POM。[Java 接入示例](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/sdk/java/README.md)
-4. 升级前执行 `dataset-backup` 和 `dataset-backup-verify`，恢复到新目录，校验数据并核对查询结果后再切换。[运维手册](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/operations.md)
+## Release and scope
 
-[中文路线图](https://github.com/oeljeklaus-you/TripleBit/blob/main/docs/roadmap.zh-CN.md) · [单机验收范围](https://github.com/oeljeklaus-you/TripleBit/blob/v0.3.0/docs/v0.3-acceptance.md#验收结论)
+The installation pages are pinned to v0.13.0. Features described as
+source-only or preview require a matching source/release build.
+TripleBit currently targets single-node and trusted-local workloads;
+general remote production access, distribution/automatic failover and
+full standards coverage are not claimed.
+
+[Release notes](https://github.com/oeljeklaus-you/TripleBit/blob/v0.13.0/CHANGELOG.md) ·
+[Verified capabilities](https://github.com/oeljeklaus-you/TripleBit/blob/main/docs/capability-evidence.md) ·
+[Roadmap](https://github.com/oeljeklaus-you/TripleBit/blob/main/docs/roadmap.md) ·
+[Security](https://github.com/oeljeklaus-you/TripleBit/blob/main/SECURITY.md)
